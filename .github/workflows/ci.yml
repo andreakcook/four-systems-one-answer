@@ -1,0 +1,43 @@
+name: CI
+
+# Runs the full suite against a throwaway SQL Server 2022 container.
+# The sa password is generated fresh for each run and never stored.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      FSOA_AUTH: sql
+      FSOA_SERVER: localhost
+      FSOA_DATABASE: fsoa
+      FSOA_USER: sa
+      FSOA_CREATE_DB: "yes"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Start SQL Server 2022
+        run: |
+          password="A1!$(openssl rand -hex 16)"
+          echo "::add-mask::$password"
+          echo "FSOA_PASSWORD=$password" >> "$GITHUB_ENV"
+          docker run -d --name sql -e ACCEPT_EULA=Y -e "MSSQL_SA_PASSWORD=$password" -p 1433:1433 \
+            mcr.microsoft.com/mssql/server:2022-latest
+          for attempt in $(seq 1 30); do
+            if docker exec sql /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "$password" -Q "SELECT 1" >/dev/null 2>&1; then
+              echo "SQL Server is ready"; exit 0
+            fi
+            sleep 5
+          done
+          docker logs sql; exit 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m fsoa.deploy
+      - run: python -m pytest -q

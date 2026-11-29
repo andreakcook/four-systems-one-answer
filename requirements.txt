@@ -1,0 +1,6 @@
+python-tds==1.17.1
+# pyOpenSSL 24.3+ removed X509.get_extension, which python-tds uses to validate the server certificate.
+pyOpenSSL==24.2.1
+cryptography==43.0.3
+certifi==2026.10.23
+pytest==9.2.0

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four Systems, One Answer</title>
+<meta name="description" content="Reconciliation results from a real Azure SQL run on fictional sample data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Sora:wght@600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#16304A; --teal:#22C0B2; --teal-text:#0D7A72; --coral:#FD6846; --cream:#FAF8F4; --sand:#F2EEE7;
+          --body:#33475B; --muted:#6B7893; --line:#E3E6EC; --gap:#B3372B; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--cream); color:var(--body); font:15px/1.55 "DM Sans",sans-serif; }
+  main { max-width:1120px; margin:0 auto; padding:40px 16px 64px; }
+  .eyebrow { font:600 12px "Sora",sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--teal-text); }
+  h1 { font:500 44px/1.1 "Cormorant Garamond",serif; color:var(--navy); margin:8px 0 12px; }
+  h2 { font:500 28px/1.2 "Cormorant Garamond",serif; color:var(--navy); margin:0 0 4px; }
+  .lede { font-size:17px; max-width:760px; }
+  .beats { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:28px 0 8px; }
+  .beat { background:#fff; border-top:3px solid var(--teal); padding:16px 18px; border-radius:4px; }
+  .beat b { display:block; font:600 11px "Sora",sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--navy); margin-bottom:6px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:6px; padding:24px; margin-top:24px; }
+  .note { color:var(--muted); font-size:13px; margin:0 0 16px; }
+  .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .card { background:var(--sand); border-radius:6px; padding:18px; }
+  .card .label { font:600 11px "Sora",sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--navy); }
+  .card .agreed { font:500 36px "Cormorant Garamond",serif; color:var(--navy); margin:4px 0; }
+  .card .sub { font-size:13px; color:var(--muted); }
+  .status { margin-top:10px; font-weight:500; font-size:14px; }
+  .ok { color:var(--teal-text); } .gap { color:var(--gap); }
+  .table-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th { text-align:left; font:600 11px "Sora",sans-serif; letter-spacing:.1em; text-transform:uppercase; color:var(--navy);
+        border-bottom:2px solid var(--navy); padding:8px 10px; white-space:nowrap; }
+  td { border-bottom:1px solid var(--line); padding:9px 10px; vertical-align:top; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  td.step { color:var(--muted); font-size:13px; }
+  .pill { display:inline-block; font-size:12px; font-weight:500; padding:2px 9px; border-radius:999px; white-space:nowrap;
+           background:var(--sand); }
+  .pill.ok { background:#E6F6F4; } .pill.gap { background:#FBEDEB; }
+  .meta { display:flex; flex-wrap:wrap; gap:8px 24px; font-size:13px; color:var(--muted); margin-top:28px; }
+  .meta b { color:var(--navy); font-weight:500; }
+  footer { margin-top:32px; font-size:13px; color:var(--muted); border-top:1px solid var(--line); padding-top:16px; }
+  footer i { color:var(--coral); font-style:normal; }
+  a { color:var(--teal-text); }
+  @media (max-width:760px) { .beats, .cards { grid-template-columns:1fr; } h1 { font-size:34px; } }
+  body.shot main { padding:16px; } body.shot section { margin-top:0; }
+</style>
+</head>
+<body>
+<main>
+  <div id="intro">
+    <div class="eyebrow">Getting data ready · Reconciliation results</div>
+    <h1>Four systems, one answer</h1>
+    <p class="lede">Finance has one number, programs has another, and the board asks which one is right.
+    This page is the output of one real run on Azure SQL Database: four systems loaded into one database by
+    T-SQL stored procedures, then checked against the ledger.</p>
+    <div class="beats">
+      <div class="beat"><b>The pain</b>Membership, donations, finance and programs each keep honest numbers that never quite match, so every month starts with an argument about the report.</div>
+      <div class="beat"><b>The question</b>"Right now, when the board asks what you earned last month, whose number do you give, and how do you square it with the others?"</div>
+      <div class="beat"><b>The answer</b>One agreed number per revenue stream, and a list of exactly where the systems disagree, each with an owner, so someone fixes the cause instead of the report.</div>
+    </div>
+  </div>
+
+  <section id="agreed">
+    <h2>The agreed numbers, October 2026</h2>
+    <p class="note">Leaders agreed one definition first: the ledger is the book of record, and every operating system has to bridge to it.</p>
+    <div class="cards">
+        <div class="card">
+          <div class="label">Membership dues</div>
+          <div class="agreed">$11,950.00</div>
+          <div class="sub">Membership system shows $11,990.00</div>
+          <div class="status gap">1 of 3 agree; $40.00 to explain</div>
+        </div>
+        <div class="card">
+          <div class="label">Gifts</div>
+          <div class="agreed">$11,790.00</div>
+          <div class="sub">Donor database shows $12,290.00</div>
+          <div class="status gap">3 of 5 agree; $500.00 to explain</div>
+        </div>
+        <div class="card">
+          <div class="label">Program fees</div>
+          <div class="agreed">$5,480.00</div>
+          <div class="sub">Program system shows $5,480.00</div>
+          <div class="status gap">Total agrees; 1 entry is coded to the wrong branch or fund</div>
+        </div></div>
+  </section>
+
+  <section id="recon">
+    <h2>Where each system stands</h2>
+    <p class="note">Each revenue stream, split the way finance books it: dues and program fees by branch, gifts by fund. Difference is source minus ledger.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Stream</th><th>Branch or fund</th><th class="num">Source system</th><th class="num">Ledger</th><th class="num">Difference</th><th>Status</th></tr></thead>
+      <tbody><tr><td>Membership dues</td><td>Downtown</td><td class='num'>$3,210.00</td><td class='num'>$3,210.00</td><td class='num ok'>0.00</td><td><span class='pill ok'>Matched</span></td></tr><tr><td>Membership dues</td><td>Lakeside</td><td class='num'>$3,640.00</td><td class='num'>$3,520.00</td><td class='num gap'>$120.00</td><td><span class='pill gap'>Variance</span></td></tr><tr><td>Membership dues</td><td>North</td><td class='num'>$5,140.00</td><td class='num'>$5,220.00</td><td class='num gap'>-$80.00</td><td><span class='pill gap'>Variance</span></td></tr><tr><td>Gifts</td><td>Lakeside Pool Renewal</td><td class='num'>$725.00</td><td class='num'>$725.00</td><td class='num ok'>0.00</td><td><span class='pill ok'>Matched</span></td></tr><tr><td>Gifts</td><td>Fall Gala</td><td class='num'>$2,255.00</td><td class='num'>$2,255.00</td><td class='num ok'>0.00</td><td><span class='pill ok'>Matched</span></td></tr><tr><td>Gifts</td><td>Family Assistance Fund</td><td class='num'>$0.00</td><td class='num'>$500.00</td><td class='num gap'>-$500.00</td><td><span class='pill gap'>Ledger Only</span></td></tr><tr><td>Gifts</td><td>Annual Campaign</td><td class='num'>$6,680.00</td><td class='num'>$5,680.00</td><td class='num gap'>$1,000.00</td><td><span class='pill gap'>Variance</span></td></tr><tr><td>Gifts</td><td>Youth Scholarship Fund</td><td class='num'>$2,630.00</td><td class='num'>$2,630.00</td><td class='num ok'>0.00</td><td><span class='pill ok'>Matched</span></td></tr><tr><td>Program fees</td><td>Downtown</td><td class='num'>$2,200.00</td><td class='num'>$2,105.00</td><td class='num gap'>$95.00</td><td><span class='pill gap'>Variance</span></td></tr><tr><td>Program fees</td><td>Lakeside</td><td class='num'>$2,070.00</td><td class='num'>$2,070.00</td><td class='num ok'>0.00</td><td><span class='pill ok'>Matched</span></td></tr><tr><td>Program fees</td><td>North</td><td class='num'>$1,210.00</td><td class='num'>$1,305.00</td><td class='num gap'>-$95.00</td><td><span class='pill gap'>Variance</span></td></tr></tbody>
+    </table></div>
+  </section>
+
+  <section id="exceptions">
+    <h2>The exception log: 10 items, each with an owner</h2>
+    <p class="note">Written by <code>recon.usp_run_reconciliation</code>. Nothing here is adjusted in a report; each item points at the record to fix.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Type</th><th>What the check found</th><th>Owner</th><th>Next step</th></tr></thead>
+      <tbody><tr><td><span class='pill gap'>Coded to the wrong branch</span></td><td>PROGRAMS: 95.00 the source system records under DOWNTOWN is booked to NORTH in the ledger. Stream total agrees.</td><td>Finance</td><td class='step'>Move the ledger entry to the branch or fund the source system shows. The totals already agree.</td></tr><tr><td><span class='pill gap'>Amounts differ</span></td><td>DUES LAKESIDE: source 3,640.00, ledger 3,520.00, source is higher by 120.00.</td><td>Finance and system owner</td><td class='step'>Find the records behind the difference and correct the system that is wrong. Do not adjust the report.</td></tr><tr><td><span class='pill gap'>Amounts differ</span></td><td>DUES NORTH: source 5,140.00, ledger 5,220.00, source is lower by 80.00.</td><td>Finance and system owner</td><td class='step'>Find the records behind the difference and correct the system that is wrong. Do not adjust the report.</td></tr><tr><td><span class='pill gap'>Amounts differ</span></td><td>GIFTS GEN: source 6,680.00, ledger 5,680.00, source is higher by 1,000.00.</td><td>Finance and system owner</td><td class='step'>Find the records behind the difference and correct the system that is wrong. Do not adjust the report.</td></tr><tr><td><span class='pill gap'>Only in the ledger</span></td><td>GIFTS FAM: 500.00 in the ledger, nothing in the source system.</td><td>System owner</td><td class='step'>Enter the record the ledger shows in the source system, or confirm the posting with finance.</td></tr><tr><td><span class='pill gap'>Person not in membership</span></td><td>Registration R-0101 (Adult Pickleball League) is for member M-1004, who is not in the membership system. The fee counts; the person needs matching.</td><td>Program director</td><td class='step'>Match the registration to an existing member, or add the person to the membership system.</td></tr><tr><td><span class='pill gap'>Person not in membership</span></td><td>Registration R-0100 (Adult Pickleball League) is for member M-0999, who is not in the membership system. The fee counts; the person needs matching.</td><td>Program director</td><td class='step'>Match the registration to an existing member, or add the person to the membership system.</td></tr><tr><td><span class='pill gap'>Record not loaded</span></td><td>stg.membership_dues row DU-202610-HH-003 was not loaded: CONFLICTING_DUPLICATE (amount 80.00).</td><td>System owner</td><td class='step'>Fix the record in the source system. It loads on the next run.</td></tr><tr><td><span class='pill gap'>Record not loaded</span></td><td>stg.membership_dues row DU-202610-HH-003 was not loaded: CONFLICTING_DUPLICATE (amount 120.00).</td><td>System owner</td><td class='step'>Fix the record in the source system. It loads on the next run.</td></tr><tr><td><span class='pill gap'>Record not loaded</span></td><td>stg.donation_gift row G-0BAD was not loaded: BAD_AMOUNT (amount blank).</td><td>System owner</td><td class='step'>Fix the record in the source system. It loads on the next run.</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <section id="load">
+    <h2>The load that produced it</h2>
+    <p class="note">One transaction around all four systems: they land together or not at all. Rejected rows are logged with the raw record and a reason.</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Step</th><th class="num">Staged</th><th class="num">Inserted</th><th class="num">Updated</th><th class="num">Rejected</th></tr></thead>
+      <tbody><tr><td>Members</td><td class='num'>302</td><td class='num'>302</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td>Dues</td><td class='num'>172</td><td class='num'>170</td><td class='num'>0</td><td class='num'>2</td></tr><tr><td>Gifts</td><td class='num'>80</td><td class='num'>79</td><td class='num'>0</td><td class='num'>1</td></tr><tr><td>Ledger</td><td class='num'>108</td><td class='num'>108</td><td class='num'>0</td><td class='num'>0</td></tr><tr><td>Registrations</td><td class='num'>101</td><td class='num'>101</td><td class='num'>0</td><td class='num'>0</td></tr></tbody>
+    </table></div>
+  </section>
+
+  <div class="meta">
+    <span><b>Captured</b> November 15, 2026 from Azure SQL Database (SQL Azure, 12.0.2000.8)</span>
+    <span><b>Load run</b> 65, succeeded</span>
+    <span><b>Reconciliation run</b> 37</span>
+  </div>
+
+  <footer>
+    <p>This is a snapshot, not a live connection. A public link to the database would cost money and expose a server,
+    so the page is generated from a real run and published as static files. Run it yourself from the repository.</p>
+    <p>Fictional organization (Riverbend Community Association) and synthetic data. <i>●</i> Andrea K. Cook ·
+    <a href="https://github.com/andreakcook/four-systems-one-answer">Repository</a> ·
+    <a href="https://andreakcook.github.io">More builds</a></p>
+  </footer>
+</main>
+<script>
+  // ?only=recon shows one section on its own, for README screenshots.
+  const only = new URLSearchParams(location.search).get("only");
+  if (only) {
+    document.body.classList.add("shot");
+    document.querySelectorAll("main > div, main > section, footer").forEach(el => { if (el.id !== only) el.style.display = "none"; });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+je_number,line_no,posting_date,account_number,account_name,branch_class,fund_code,memo,debit,credit
+JE-202610-001,1,2026-10-29,1200,Dues Receivable,NORTH,,"October membership dues, North",5220.00,
+JE-202610-001,2,2026-10-29,4100,Membership Dues Revenue,NORTH,,"October membership dues, North",,5220.00
+JE-202610-002,1,2026-10-29,1200,Dues Receivable,LAKESIDE,,"October membership dues, Lakeside",3520.00,
+JE-202610-002,2,2026-10-29,4100,Membership Dues Revenue,LAKESIDE,,"October membership dues, Lakeside",,3520.00
+JE-202610-003,1,2026-10-29,1200,Dues Receivable,DOWNTOWN,,"October membership dues, Downtown",3210.00,
+JE-202610-003,2,2026-10-29,4100,Membership Dues Revenue,DOWNTOWN,,"October membership dues, Downtown",,3210.00
+JE-202610-004,1,2026-10-01,1010,Operating Checking,,,Gift deposit DEP-20261001,350.00,
+JE-202610-004,2,2026-10-01,4200,Contributions,,GEN,Gift deposit DEP-20261001,,350.00
+JE-202610-005,1,2026-10-02,1010,Operating Checking,,,Gift deposit DEP-20261002,575.00,
+JE-202610-005,2,2026-10-02,4200,Contributions,,GEN,Gift deposit DEP-20261002,,575.00
+JE-202610-006,1,2026-10-03,1010,Operating Checking,,,Gift deposit DEP-20261003,400.00,
+JE-202610-006,2,2026-10-03,4200,Contributions,,GEN,Gift deposit DEP-20261003,,400.00
+JE-202610-007,1,2026-10-04,1010,Operating Checking,,,Gift deposit DEP-20261004,275.00,
+JE-202610-007,2,2026-10-04,4200,Contributions,,AQU,Gift deposit DEP-20261004,,75.00
+JE-202610-007,3,2026-10-04,4200,Contributions,,GEN,Gift deposit DEP-20261004,,200.00
+JE-202610-008,1,2026-10-05,1010,Operating Checking,,,Gift deposit DEP-20261005,150.00,
+JE-202610-008,2,2026-10-05,4200,Contributions,,AQU,Gift deposit DEP-20261005,,75.00
+JE-202610-008,3,2026-10-05,4200,Contributions,,YTH,Gift deposit DEP-20261005,,75.00
+JE-202610-009,1,2026-10-06,1010,Operating Checking,,,Gift deposit DEP-20261006,300.00,
+JE-202610-009,2,2026-10-06,4200,Contributions,,EVT,Gift deposit DEP-20261006,,150.00
+JE-202610-009,3,2026-10-06,4200,Contributions,,GEN,Gift deposit DEP-20261006,,150.00
+JE-202610-010,1,2026-10-07,1010,Operating Checking,,,Gift deposit DEP-20261007,525.00,
+JE-202610-010,2,2026-10-07,4200,Contributions,,EVT,Gift deposit DEP-20261007,,500.00
+JE-202610-010,3,2026-10-07,4200,Contributions,,YTH,Gift deposit DEP-20261007,,25.00
+JE-202610-011,1,2026-10-08,1010,Operating Checking,,,Gift deposit DEP-20261008,60.00,
+JE-202610-011,2,2026-10-08,4200,Contributions,,AQU,Gift deposit DEP-20261008,,25.00
+JE-202610-011,3,2026-10-08,4200,Contributions,,GEN,Gift deposit DEP-20261008,,35.00
+JE-202610-012,1,2026-10-09,1010,Operating Checking,,,Gift deposit DEP-20261009,400.00,
+JE-202610-012,2,2026-10-09,4200,Contributions,,EVT,Gift deposit DEP-20261009,,150.00
+JE-202610-012,3,2026-10-09,4200,Contributions,,GEN,Gift deposit DEP-20261009,,100.00
+JE-202610-012,4,2026-10-09,4200,Contributions,,YTH,Gift deposit DEP-20261009,,150.00
+JE-202610-013,1,2026-10-10,1010,Operating Checking,,,Gift deposit DEP-20261010,675.00,
+JE-202610-013,2,2026-10-10,4200,Contributions,,GEN,Gift deposit DEP-20261010,,125.00
+JE-202610-013,3,2026-10-10,4200,Contributions,,YTH,Gift deposit DEP-20261010,,550.00
+JE-202610-014,1,2026-10-11,1010,Operating Checking,,,Gift deposit DEP-20261011,725.00,
+JE-202610-014,2,2026-10-11,4200,Contributions,,GEN,Gift deposit DEP-20261011,,725.00
+JE-202610-015,1,2026-10-12,1010,Operating Checking,,,Gift deposit DEP-20261012,500.00,
+JE-202610-015,2,2026-10-12,4200,Contributions,,GEN,Gift deposit DEP-20261012,,250.00
+JE-202610-015,3,2026-10-12,4200,Contributions,,YTH,Gift deposit DEP-20261012,,250.00
+JE-202610-016,1,2026-10-13,1010,Operating Checking,,,Gift deposit DEP-20261013,70.00,
+JE-202610-016,2,2026-10-13,4200,Contributions,,GEN,Gift deposit DEP-20261013,,35.00
+JE-202610-016,3,2026-10-13,4200,Contributions,,YTH,Gift deposit DEP-20261013,,35.00
+JE-202610-017,1,2026-10-14,1010,Operating Checking,,,Gift deposit DEP-20261014,185.00,
+JE-202610-017,2,2026-10-14,4200,Contributions,,AQU,Gift deposit DEP-20261014,,150.00
+JE-202610-017,3,2026-10-14,4200,Contributions,,YTH,Gift deposit DEP-20261014,,35.00
+JE-202610-018,1,2026-10-15,1010,Operating Checking,,,Gift deposit DEP-20261015,100.00,
+JE-202610-018,2,2026-10-15,4200,Contributions,,EVT,Gift deposit DEP-20261015,,100.00
+JE-202610-019,1,2026-10-16,1010,Operating Checking,,,Gift deposit DEP-20261016,950.00,
+JE-202610-019,2,2026-10-16,4200,Contributions,,EVT,Gift deposit DEP-20261016,,100.00
+JE-202610-019,3,2026-10-16,4200,Contributions,,GEN,Gift deposit DEP-20261016,,600.00
+JE-202610-019,4,2026-10-16,4200,Contributions,,YTH,Gift deposit DEP-20261016,,250.00
+JE-202610-020,1,2026-10-17,1010,Operating Checking,,,Gift deposit DEP-20261017,700.00,
+JE-202610-020,2,2026-10-17,4200,Contributions,,AQU,Gift deposit DEP-20261017,,100.00
+JE-202610-020,3,2026-10-17,4200,Contributions,,EVT,Gift deposit DEP-20261017,,500.00
+JE-202610-020,4,2026-10-17,4200,Contributions,,GEN,Gift deposit DEP-20261017,,100.00
+JE-202610-021,1,2026-10-18,1010,Operating Checking,,,Gift deposit DEP-20261018,150.00,
+JE-202610-021,2,2026-10-18,4200,Contributions,,EVT,Gift deposit DEP-20261018,,50.00
+JE-202610-021,3,2026-10-18,4200,Contributions,,GEN,Gift deposit DEP-20261018,,100.00
+JE-202610-022,1,2026-10-19,1010,Operating Checking,,,Gift deposit DEP-20261019,175.00,
+JE-202610-022,2,2026-10-19,4200,Contributions,,GEN,Gift deposit DEP-20261019,,25.00
+JE-202610-022,3,2026-10-19,4200,Contributions,,YTH,Gift deposit DEP-20261019,,150.00
+JE-202610-023,1,2026-10-20,1010,Operating Checking,,,Gift deposit DEP-20261020,400.00,
+JE-202610-023,2,2026-10-20,4200,Contributions,,GEN,Gift deposit DEP-20261020,,100.00
+JE-202610-023,3,2026-10-20,4200,Contributions,,YTH,Gift deposit DEP-20261020,,300.00
+JE-202610-024,1,2026-10-21,1010,Operating Checking,,,Gift deposit DEP-20261021,75.00,
+JE-202610-024,2,2026-10-21,4200,Contributions,,EVT,Gift deposit DEP-20261021,,75.00
+JE-202610-025,1,2026-10-22,1010,Operating Checking,,,Gift deposit DEP-20261022,350.00,
+JE-202610-025,2,2026-10-22,4200,Contributions,,AQU,Gift deposit DEP-20261022,,100.00
+JE-202610-025,3,2026-10-22,4200,Contributions,,GEN,Gift deposit DEP-20261022,,225.00
+JE-202610-025,4,2026-10-22,4200,Contributions,,YTH,Gift deposit DEP-20261022,,25.00
+JE-202610-026,1,2026-10-23,1010,Operating Checking,,,Gift deposit DEP-20261023,70.00,
+JE-202610-026,2,2026-10-23,4200,Contributions,,EVT,Gift deposit DEP-20261023,,70.00
+JE-202610-027,1,2026-10-24,1010,Operating Checking,,,Gift deposit DEP-20261024,700.00,
+JE-202610-027,2,2026-10-24,4200,Contributions,,AQU,Gift deposit DEP-20261024,,100.00
+JE-202610-027,3,2026-10-24,4200,Contributions,,GEN,Gift deposit DEP-20261024,,600.00
+JE-202610-028,1,2026-10-25,1010,Operating Checking,,,Gift deposit DEP-20261025,400.00,
+JE-202610-028,2,2026-10-25,4200,Contributions,,AQU,Gift deposit DEP-20261025,,100.00
+JE-202610-028,3,2026-10-25,4200,Contributions,,GEN,Gift deposit DEP-20261025,,300.00
+JE-202610-029,1,2026-10-26,1010,Operating Checking,,,Gift deposit DEP-20261026,370.00,
+JE-202610-029,2,2026-10-26,4200,Contributions,,EVT,Gift deposit DEP-20261026,,35.00
+JE-202610-029,3,2026-10-26,4200,Contributions,,GEN,Gift deposit DEP-20261026,,335.00
+JE-202610-030,1,2026-10-27,1010,Operating Checking,,,Gift deposit DEP-20261027,100.00,
+JE-202610-030,2,2026-10-27,4200,Contributions,,GEN,Gift deposit DEP-20261027,,100.00
+JE-202610-031,1,2026-10-28,1010,Operating Checking,,,Gift deposit DEP-20261028,750.00,
+JE-202610-031,2,2026-10-28,4200,Contributions,,YTH,Gift deposit DEP-20261028,,750.00
+JE-202610-032,1,2026-10-29,1010,Operating Checking,,,Gift deposit DEP-20261029,50.00,
+JE-202610-032,2,2026-10-29,4200,Contributions,,EVT,Gift deposit DEP-20261029,,25.00
+JE-202610-032,3,2026-10-29,4200,Contributions,,GEN,Gift deposit DEP-20261029,,25.00
+JE-202610-033,1,2026-10-30,1010,Operating Checking,,,Gift deposit DEP-20261030,760.00,
+JE-202610-033,2,2026-10-30,4200,Contributions,,EVT,Gift deposit DEP-20261030,,500.00
+JE-202610-033,3,2026-10-30,4200,Contributions,,GEN,Gift deposit DEP-20261030,,225.00
+JE-202610-033,4,2026-10-30,4200,Contributions,,YTH,Gift deposit DEP-20261030,,35.00
+JE-202611-034,1,2026-11-02,1010,Operating Checking,,,Gift deposit DEP-20261102,1000.00,
+JE-202611-034,2,2026-11-02,4200,Contributions,,GEN,Gift deposit DEP-20261102,,1000.00
+JE-202610-035,1,2026-10-20,1010,Operating Checking,,,"Check received by mail, Family Assistance",500.00,
+JE-202610-035,2,2026-10-20,4200,Contributions,,FAM,"Check received by mail, Family Assistance",,500.00
+JE-202610-036,1,2026-10-31,1010,Operating Checking,,,"October program fees, North",1305.00,
+JE-202610-036,2,2026-10-31,4300,Program Fee Revenue,NORTH,,"October program fees, North",,1305.00
+JE-202610-037,1,2026-10-31,1010,Operating Checking,,,"October program fees, Lakeside",2070.00,
+JE-202610-037,2,2026-10-31,4300,Program Fee Revenue,LAKESIDE,,"October program fees, Lakeside",,2070.00
+JE-202610-038,1,2026-10-31,1010,Operating Checking,,,"October program fees, Downtown",2105.00,
+JE-202610-038,2,2026-10-31,4300,Program Fee Revenue,DOWNTOWN,,"October program fees, Downtown",,2105.00
+JE-202610-039,1,2026-10-01,6100,Facility Lease,NORTH,,"October facility lease, North",4200.00,
+JE-202610-039,2,2026-10-01,1010,Operating Checking,,,"October facility lease, North",,4200.00
+JE-202610-040,1,2026-10-01,6100,Facility Lease,LAKESIDE,,"October facility lease, Lakeside",3900.00,
+JE-202610-040,2,2026-10-01,1010,Operating Checking,,,"October facility lease, Lakeside",,3900.00
+JE-202610-041,1,2026-10-01,6100,Facility Lease,DOWNTOWN,,"October facility lease, Downtown",4600.00,
+JE-202610-041,2,2026-10-01,1010,Operating Checking,,,"October facility lease, Downtown",,4600.00
