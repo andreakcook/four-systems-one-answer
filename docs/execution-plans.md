@@ -1,10 +1,10 @@
 # Execution plans and indexing
 
-Measured 2026-11-14 on Azure SQL Database (serverless, free offer) with 504,108 ledger lines, 106 of them in October 2026. Every figure below is from the ACTUAL plan (`SET STATISTICS XML ON`), not an estimate. Regenerate with `python scripts/plan_report.py`.
+Measured on Azure SQL Database (serverless, free offer) with 504,108 ledger lines, 106 of them in October 2026. Every figure below is from the ACTUAL plan (`SET STATISTICS XML ON`), not an estimate. Regenerate with `python scripts/plan_report.py`.
 
 | Query | Operators reading tables | Logical reads | Rows read (all tables) | CPU ms | Elapsed ms | Est. cost |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| One month of ledger totals, covering index (what the build uses) | Clustered Index Scan on `revenue_account` (`PK_revenue_account`)<br>Index Seek on `ledger_line` (`IX_ledger_line_period_account`) | 11 | 66 | 0 | 0 | 0.0196 |
+| One month of ledger totals, covering index (what the solution uses) | Clustered Index Scan on `revenue_account` (`PK_revenue_account`)<br>Index Seek on `ledger_line` (`IX_ledger_line_period_account`) | 11 | 66 | 0 | 0 | 0.0196 |
 | Same query, index ignored (forced to read the clustered table) | Clustered Index Scan on `ledger_line` (`PK_ledger_line`)<br>Clustered Index Seek on `revenue_account` (`PK_revenue_account`) | 21,547 | 504,171 | 82 | 82 | 16.1692 |
 | The full reconciliation for one month: recon.tvf_reconciliation | Clustered Index Scan on `revenue_account` (`PK_revenue_account`)<br>Index Seek on `ledger_line` (`IX_ledger_line_period_account`)<br>Index Seek on `membership_dues` (`IX_membership_dues_period_branch`)<br>Index Seek on `donation_gift` (`IX_donation_gift_period_fund`)<br>Index Seek on `program_registration` (`IX_program_registration_period_branch`) | 23 | 416 | 0 | 0 | 0.0510 |
 
@@ -28,6 +28,6 @@ Measured 2026-11-14 on Azure SQL Database (serverless, free offer) with 504,108 
 
 ## Keeping it healthy
 
-`sql/ops/index_and_stats_health.sql` is a read-only check for fragmentation and stale statistics. Azure SQL Database takes automated backups with point-in-time restore, so backup jobs are not part of this build; on SQL Server on a VM or on-premises, a maintenance plan or Ola Hallengren's scripts would cover backups, index and statistics maintenance.
+`sql/ops/index_and_stats_health.sql` is a read-only check for fragmentation and stale statistics. Azure SQL Database takes automated backups with point-in-time restore, so backup jobs are not part of this solution; on SQL Server on a VM or on-premises, a maintenance plan or Ola Hallengren's scripts would cover backups, index and statistics maintenance.
 
 Raw plans: [`docs/plans/`](plans/). Open a `.sqlplan` file in SSMS or Azure Data Studio for the graphical view.

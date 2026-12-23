@@ -43,7 +43,7 @@ CREATE TABLE core.revenue_account (
 GO
 
 MERGE core.branch AS t
-USING (VALUES ('NORTH', N'Riverbend North'), ('LAKESIDE', N'Riverbend Lakeside'), ('DOWNTOWN', N'Riverbend Downtown'))
+USING (VALUES ('NORTH', N'North Branch'), ('LAKESIDE', N'Lakeside Branch'), ('DOWNTOWN', N'Downtown Branch'))
       AS s (branch_code, branch_name)
 ON t.branch_code = s.branch_code
 WHEN MATCHED AND t.branch_name <> s.branch_name THEN UPDATE SET branch_name = s.branch_name

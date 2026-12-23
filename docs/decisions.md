@@ -48,7 +48,7 @@ Each entry: what was decided, why, and what it cost.
 
 **Decision.** Upserts never delete core rows that are missing from a later export.
 **Why.** A truncated export would otherwise erase revenue silently. Removing money should be a deliberate act with an audit trail.
-**Trade-off.** A record genuinely voided at the source needs an explicit void (a status or a negative adjustment) in a client build.
+**Trade-off.** A record genuinely voided at the source needs an explicit void (a status or a negative adjustment) in a client rollout.
 
 ## 9. Indexes lead with the month
 

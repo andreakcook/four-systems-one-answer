@@ -10,22 +10,20 @@
 **Try it live:** [Reconciliation results from a real run (static snapshot)](https://andreakcook.github.io/four-systems-one-answer/results/index.html)  
 **Stack:** Azure SQL Database · T-SQL · Python  
 **Tests:** 27 passing  
-**More builds:** [andreakcook.github.io](https://andreakcook.github.io)
+**More solutions:** [andreakcook.github.io](https://andreakcook.github.io)
 <!-- /portfolio:glance -->
 
-## The problem and how we found it
+## The problem
 
-**The pain.** Finance has one number, programs has another, and the board asks which one is right. Every month starts with an argument about the report instead of the work.
+**What happens today.** Finance has one number, programs has another, and the board asks which one is right. Every month starts with an argument about the report instead of the work.
 
-**The discovery question that surfaces it.** "Right now, when the board asks what you earned last month, whose number do you give, and how do you square it with the others?"
+**The question to ask.** "Right now, when the board asks what you earned last month, whose number do you give, and how do you square it with the others?"
 
-**The answer, in one line.** One Azure SQL database loads all four systems with T-SQL stored procedures, checks each revenue stream against the ledger, and writes a list of exactly where the systems disagree, each item with an owner.
+**What this does about it.** One Azure SQL database loads all four systems with T-SQL stored procedures, checks each revenue stream against the ledger, and writes a list of exactly where the systems disagree, each item with an owner.
 
-The longer version:
+Membership, donations, finance and programs each keep good numbers in their own system. The trouble starts when a leader needs one figure. A family joins after finance posts dues, a check goes straight to the finance office, a swim lesson fee gets coded to the wrong branch, and the totals drift apart. Sorting it out by hand takes days, and the fix usually lands in a spreadsheet rather than in the system that caused it.
 
-Membership, donations, finance and programs each keep honest numbers in their own system, and each system does its job well. The trouble starts when a leader needs one figure. A family joins after finance posts dues, a check goes straight to the finance office, a swim lesson fee gets coded to the wrong branch, and the totals drift apart. Sorting it out by hand takes days, and the fix usually lands in a spreadsheet rather than in the system that caused it.
-
-This repo answers the question for one fictional month (October 2026) at Riverbend Community Association, a three-branch organization with invented data. It lands four system exports in a staging layer, moves them into typed tables with stored procedures that run inside one transaction, and reconciles membership dues, gifts and program fees against the general ledger by branch and fund. The result is **one agreed number per stream, and a list of exactly where the systems disagree.**
+This repo answers the question for one month (October 2026) at a three-branch community nonprofit. Modeled on real finance and operations work. Sample data throughout, so client information stays private. It lands four system exports in a staging layer, moves them into typed tables with stored procedures that run inside one transaction, and reconciles membership dues, gifts and program fees against the general ledger by branch and fund. The result is **one agreed number per stream, and a list of exactly where the systems disagree.**
 
 **Where else this fits.** Anywhere revenue is recorded in one system and booked in another: clubs and gyms, camps, clinics, museums, franchises, or a growing business where sales, billing and accounting each keep their own totals.
 
@@ -33,7 +31,7 @@ This repo answers the question for one fictional month (October 2026) at Riverbe
 
 ![How it works: land, load, check, fix the cause](docs/images/loop.png)
 
-1. **Land.** A loader reads the four exports and inserts every row into `stg` tables as text, tagged with a batch number. A bad value never stops the landing; it gets judged in the next step. In a client build, the membership and donor systems are read from their APIs; only the reader changes.
+1. **Land.** A loader reads the four exports and inserts every row into `stg` tables as text, tagged with a batch number. A bad value never stops the landing; it gets judged in the next step. In a client rollout, the membership and donor systems are read from their APIs; only the reader changes.
 2. **Load.** `etl.usp_run_batch` opens one transaction and calls five upsert procedures. Each one types and validates its rows with `TRY_CONVERT`, rejects bad rows with a reason and the raw record, flags keys that arrive twice with different values, updates only rows that changed and inserts new ones. Any error rolls back all four systems and is still written to the load log.
 3. **Check.** `recon.usp_run_reconciliation` compares each stream with the ledger for one month, split the way finance books it. It pairs equal and opposite differences as a branch miscoding, and adds people the membership system has never seen and every rejected row.
 4. **Fix the cause.** Each exception has a type, an owner and a next step. Nobody adjusts the report; the owner fixes the record, and next month's run proves it.
@@ -136,7 +134,7 @@ Sample data modeled on how real membership and finance operations run. A rollout
 | `sql/` | Every database object, numbered in deploy order, each script re-runnable |
 | `fsoa/` | `db.py` (connection, Entra token or SQL login), `deploy.py`, `sources.py` (the four systems), `load.py` (stage, run, reconcile) |
 | `data/sources/` | The five October 2026 exports from four systems |
-| `data/seed/` | Riverbend households and members, shared with the other Riverbend demos (phones removed) |
+| `data/seed/` | Sample households and members (phones removed) |
 | `scripts/` | Sample-data generator, execution-plan report, results-page export, screenshots |
 | `results/` | The static results page and its JSON |
 | `docs/` | Architecture, decisions, execution plans and raw `.sqlplan` files, Azure setup |

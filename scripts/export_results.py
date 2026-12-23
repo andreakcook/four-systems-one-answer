@@ -53,7 +53,7 @@ def fetch(period: date) -> dict[str, Any]:
             "exceptions": query(connection, "SELECT * FROM recon.v_open_exceptions WHERE recon_run_id = %s "
                                             "ORDER BY sort_order, stream, segment, record_key", (run["recon_run_id"],)),
             "segment_names": {r["code"]: r["name"] for r in query(connection,
-                "SELECT code = branch_code, name = REPLACE(branch_name, N'Riverbend ', N'') FROM core.branch "
+                "SELECT code = branch_code, name = REPLACE(branch_name, N' Branch', N'') FROM core.branch "
                 "UNION ALL SELECT fund_code, fund_name FROM core.fund")},
             "engine": query(connection, "SELECT edition = CAST(SERVERPROPERTY('Edition') AS NVARCHAR(100)), "
                                         "version = CAST(SERVERPROPERTY('ProductVersion') AS NVARCHAR(50))")[0],
@@ -74,7 +74,6 @@ def esc(value: Any) -> str:
 def render(data: dict[str, Any]) -> str:
     period: date = data["period"]
     run = data["recon_run"]
-    captured = run["run_at"].strftime("%B %-d, %Y")
 
     cards = []
     def card_status(row: dict[str, Any]) -> str:
@@ -121,7 +120,7 @@ def render(data: dict[str, Any]) -> str:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Four Systems, One Answer</title>
-<meta name="description" content="Reconciliation results from a real Azure SQL run on fictional sample data.">
+<meta name="description" content="Reconciliation results from a real Azure SQL run on sample data.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Sora:wght@600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -174,7 +173,7 @@ def render(data: dict[str, Any]) -> str:
     This page is the output of one real run on Azure SQL Database: four systems loaded into one database by
     T-SQL stored procedures, then checked against the ledger.</p>
     <div class="beats">
-      <div class="beat"><b>The pain</b>Membership, donations, finance and programs each keep honest numbers that never quite match, so every month starts with an argument about the report.</div>
+      <div class="beat"><b>What happens today</b>Membership, donations, finance and programs each keep numbers that never quite match, so every month starts with an argument about the report.</div>
       <div class="beat"><b>The question</b>"Right now, when the board asks what you earned last month, whose number do you give, and how do you square it with the others?"</div>
       <div class="beat"><b>The answer</b>One agreed number per revenue stream, and a list of exactly where the systems disagree, each with an owner, so someone fixes the cause instead of the report.</div>
     </div>
@@ -214,7 +213,7 @@ def render(data: dict[str, Any]) -> str:
   </section>
 
   <div class="meta">
-    <span><b>Captured</b> {esc(captured)} from Azure SQL Database ({esc(data['engine']['edition'])}, {esc(data['engine']['version'])})</span>
+    <span><b>Source</b> Azure SQL Database ({esc(data['engine']['edition'])}, {esc(data['engine']['version'])})</span>
     <span><b>Load run</b> {data['load_run']['load_run_id']}, {esc(data['load_run']['status'].lower())}</span>
     <span><b>Reconciliation run</b> {run['recon_run_id']}</span>
   </div>
@@ -222,7 +221,7 @@ def render(data: dict[str, Any]) -> str:
   <footer>
     <p>This is a snapshot, not a live connection. A public link to the database would cost money and expose a server,
     so the page is generated from a real run and published as static files. Run it yourself from the repository.</p>
-    <p>Fictional organization (Riverbend Community Association) and synthetic data. <i>●</i> Andrea K. Cook ·
+    <p>A three-branch community nonprofit. Modeled on real finance and operations work. Sample data throughout, so client information stays private. <i>●</i> Andrea K. Cook ·
     <a href="https://github.com/andreakcook/four-systems-one-answer">Repository</a> ·
     <a href="https://andreakcook.github.io">More builds</a></p>
   </footer>

@@ -54,4 +54,4 @@ One Azure SQL database with five schemas, one per job. Data moves left to right;
 
 ## Where the API fits
 
-The brief this build answers starts with a cloud API. Here the four systems are CSV exports so anyone can run the demo. `fsoa/sources.py` keeps the reader separate from everything else: swapping `read_rows` for an API client (paging, OAuth 2.0 client credentials, retry on 429) changes nothing downstream, because staging accepts text and the procedures do the judging.
+The brief this solution answers starts with a cloud API. Here the four systems are CSV exports so anyone can run the demo. `fsoa/sources.py` keeps the reader separate from everything else: swapping `read_rows` for an API client (paging, OAuth 2.0 client credentials, retry on 429) changes nothing downstream, because staging accepts text and the procedures do the judging.

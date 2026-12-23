@@ -1,8 +1,8 @@
 """Generate the four sample source-system exports for October 2026.
 
-Fictional organization: Riverbend Community Association (three branches).
-Households and members come from data/seed/ (copied from riverbend-demo-data).
-Everything is synthetic. Random seeds are fixed, so every run writes identical files.
+Sample organization: a three-branch community nonprofit.
+Households and members come from data/seed/.
+Everything is sample data. Random seeds are fixed, so every run writes identical files.
 
 Four systems, five files:
     membership_members.csv      membership system, member roster
@@ -65,7 +65,7 @@ def money(value: Decimal) -> str:
 
 
 def read_seed(name: str) -> list[dict[str, str]]:
-    with open(SEED_DIR / f"riverbend_{name}.csv", newline="", encoding="utf-8") as handle:
+    with open(SEED_DIR / f"sample_{name}.csv", newline="", encoding="utf-8") as handle:
         return list(csv.DictReader(handle))
 
 

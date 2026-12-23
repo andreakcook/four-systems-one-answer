@@ -3,7 +3,7 @@
     python scripts/plan_report.py            # 72 months x 7,000 history lines, then measure
     python scripts/plan_report.py --keep     # leave the history volume in place afterwards
 
-Loads the sample month, adds six years of synthetic ledger history in one set-based T-SQL statement,
+Loads the sample month, adds six years of sample ledger history in one set-based T-SQL statement,
 then runs each query with SET STATISTICS XML ON to capture the ACTUAL plan: operators, logical reads,
 CPU and elapsed time. Writes docs/execution-plans.md and the raw .sqlplan files (open them in SSMS
 or Azure Data Studio to see the graphical plan).
@@ -16,7 +16,6 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
-from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -41,7 +40,7 @@ GROUP BY ra.stream, CASE ra.segment_basis WHEN 'BRANCH' THEN l.branch_code ELSE 
 OPTION (RECOMPILE);"""
 
 QUERIES = [
-    ("ledger-month-with-index", "One month of ledger totals, covering index (what the build uses)",
+    ("ledger-month-with-index", "One month of ledger totals, covering index (what the solution uses)",
      LEDGER_MONTH.format(hint="")),
     ("ledger-month-forced-scan", "Same query, index ignored (forced to read the clustered table)",
      LEDGER_MONTH.format(hint="WITH (INDEX(PK_ledger_line))")),
@@ -117,7 +116,7 @@ def write_report(results: list[Measured], ledger_lines: int, month_lines: int) -
     lines = [
         "# Execution plans and indexing",
         "",
-        f"Measured {datetime.now(timezone.utc):%Y-%m-%d} on Azure SQL Database (serverless, free offer) with "
+        f"Measured on Azure SQL Database (serverless, free offer) with "
         f"{ledger_lines:,} ledger lines, {month_lines:,} of them in October 2026. "
         "Every figure below is from the ACTUAL plan (`SET STATISTICS XML ON`), not an estimate. "
         "Regenerate with `python scripts/plan_report.py`.",
@@ -161,7 +160,7 @@ def write_report(results: list[Measured], ledger_lines: int, month_lines: int) -
         "## Keeping it healthy",
         "",
         "`sql/ops/index_and_stats_health.sql` is a read-only check for fragmentation and stale statistics. "
-        "Azure SQL Database takes automated backups with point-in-time restore, so backup jobs are not part of this build; "
+        "Azure SQL Database takes automated backups with point-in-time restore, so backup jobs are not part of this solution; "
         "on SQL Server on a VM or on-premises, a maintenance plan or Ola Hallengren's scripts would cover backups, index and statistics maintenance.",
         "",
         "Raw plans: [`docs/plans/`](plans/). Open a `.sqlplan` file in SSMS or Azure Data Studio for the graphical view.",
